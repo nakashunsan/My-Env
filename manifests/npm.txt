@@ -1,0 +1,2 @@
+@google/clasp@3.4.1
+corepack@0.32.0

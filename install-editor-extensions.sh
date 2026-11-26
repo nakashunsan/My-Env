@@ -1,35 +1,33 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -euo pipefail
-
-ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-LIST_FILE="$ROOT_DIR/editors/extensions.txt"
-
-pick_editor_command() {
-  local candidate
-  for candidate in cursor code windsurf; do
-    if command -v "$candidate" >/dev/null 2>&1; then
-      printf '%s\n' "$candidate"
-      return 0
-    fi
-  done
-
-  return 1
-}
-
-if [[ ! -f "$LIST_FILE" ]]; then
-  echo "Extension list not found: $LIST_FILE"
-  exit 1
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+editor=''
+dry_run=false
+extra=false
+for arg in "$@"; do
+  case "$arg" in
+    --editor=code|--editor=cursor|--editor=windsurf) editor=${arg#*=} ;;
+    --dry-run) dry_run=true ;;
+    --extra) extra=true ;;
+    *) echo "Unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
+[[ -n $editor ]] || { echo 'Specify --editor=code|cursor|windsurf' >&2; exit 2; }
+editor_bin=$(command -v "$editor" || true)
+if [[ -z $editor_bin ]]; then
+  case "$editor" in
+    code) editor_bin='/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code' ;;
+    cursor) editor_bin='/Applications/Cursor.app/Contents/Resources/app/bin/cursor' ;;
+    windsurf) editor_bin='/Applications/Windsurf.app/Contents/Resources/app/bin/windsurf' ;;
+  esac
 fi
-
-if ! EDITOR_CMD="$(pick_editor_command)"; then
-  echo "No supported editor CLI found"
-  echo "Install one of: cursor, code, windsurf"
-  echo "Then make sure its shell command is available in PATH"
-  exit 1
-fi
-
-while IFS= read -r extension; do
-  [[ -z "$extension" ]] && continue
-  [[ "$extension" =~ ^# ]] && continue
-  "$EDITOR_CMD" --install-extension "$extension"
-done < "$LIST_FILE"
+if ! "$dry_run" && [[ ! -x $editor_bin ]]; then echo "Install $editor and enable its CLI first." >&2; exit 1; fi
+lists=("$ROOT/editors/extensions.txt")
+if "$extra"; then lists+=("$ROOT/editors/extensions-extra.txt"); fi
+for list in "${lists[@]}"; do
+  while IFS= read -r extension; do
+    [[ -z $extension || $extension == \#* ]] && continue
+    printf '%s --install-extension %s\n' "$editor" "$extension"
+    if ! "$dry_run"; then "$editor_bin" --install-extension "$extension"; fi
+  done < "$list"
+done

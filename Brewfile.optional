@@ -1,0 +1,4 @@
+# Special-purpose tools; speedtest-cli is deprecated upstream
+brew "apfel"
+brew "dump1090-fa"
+brew "speedtest-cli"
