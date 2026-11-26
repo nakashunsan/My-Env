@@ -152,7 +152,7 @@ def main():
     if args.dry_run:
         for _, command in commands(options, ctx):
             print('+ ' + shlex.join([str(x) for x in command]))
-        for target, _ in plan(ROOT, Path(ctx['config']), Path(ctx['zdot'])):
+        for target, _ in plan(ROOT, Path(ctx['config']), Path(ctx['zdot']), Path(ctx['home'])):
             print('Install (transactional): ' + str(target))
         return 0
     # Preflight new executions before creating state. Recovery bypasses migration checks.
@@ -230,10 +230,11 @@ def main():
                 current['status'] = 'complete'
                 save()
             current = None
-            apply(journal, save, plan(ROOT, Path(ctx['config']), Path(ctx['zdot'])))
+            apply(journal, save, plan(ROOT, Path(ctx['config']), Path(ctx['zdot']), Path(ctx['home'])))
             journal['status'] = 'complete'
             save()
-            print('Setup complete. Open a new terminal. Recovery record: ' + str(path))
+            print('Setup complete. Open iTerm2 > Profiles > My-Env (Gruvbox) for the font, colors and fish shell.')
+            print('Recovery record: ' + str(path))
             return 0
         except (Exception, KeyboardInterrupt) as error:
             if current:

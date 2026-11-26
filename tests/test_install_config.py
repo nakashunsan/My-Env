@@ -68,6 +68,33 @@ class InstallConfigTest(unittest.TestCase):
         self.assertEqual(target.read_text(), '# external theme\n')
         self.assertFalse((self.config / 'starship.toml').is_symlink())
 
+    def test_iterm_profile_has_font_theme_and_portable_shell(self):
+        import json, shlex
+        self.run_install()
+        profile_path = self.home / 'Library/Application Support/iTerm2/DynamicProfiles/my-env.json'
+        profile = json.loads(profile_path.read_text())['Profiles'][0]
+        self.assertEqual(profile['Name'], 'My-Env (Gruvbox)')
+        self.assertEqual(profile['Normal Font'], 'UDEVGothicNF-Regular 14')
+        self.assertEqual(profile['Non Ascii Font'], profile['Normal Font'])
+        self.assertFalse(profile['Use Non-ASCII Font'])
+        self.assertFalse(profile['Use Separate Colors for Light and Dark Mode'])
+        self.assertEqual(shlex.split(profile['Command']),
+                         ['/bin/sh', str(self.config / 'my-env/launch-shell.sh')])
+        self.assertEqual(len([k for k in profile if k.startswith('Ansi ')]), 16)
+        self.assertEqual(list(profile_path.parent.glob('.*my-env-*')), [])
+
+    def test_iterm_profile_recovers_and_preserves_other_profiles(self):
+        dynamic = self.home / 'Library/Application Support/iTerm2/DynamicProfiles'
+        dynamic.mkdir(parents=True)
+        (dynamic / 'my-env.json').write_text('{"Profiles": []}\n')
+        (dynamic / 'personal.json').write_text('{"Profiles": []}\n')
+        self.run_install()
+        record = next((self.state / 'my-env/runs').glob('*/journal.json'))
+        subprocess.run(['bash', str(ROOT / 'bootstrap.sh'), '--recover', record.parent.name],
+                       env=self.env, capture_output=True, text=True, check=True)
+        self.assertEqual((dynamic / 'my-env.json').read_text(), '{"Profiles": []}\n')
+        self.assertEqual((dynamic / 'personal.json').read_text(), '{"Profiles": []}\n')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -52,6 +52,12 @@ Clipy、DB Browser for SQLite、Discord、GarageBand、Keynote、Kiro、Linear�
 NordVPN、Numbers、OBS、Raycast、ScreenBrush、Sequel Ace、VRoid Studio、Windows App、modul8、rekordbox。
 これらはインストール元・会社の配布方法・ライセンスが異なるため、自動導入せず移行確認用の一覧にしています。
 
+## iTerm2の表示設定
+
+Starshipに合わせたGruvbox DarkとUDEV Gothic NF 14ptのDynamic Profileを追加しました。
+このMacのiTerm2既定フォントはUbuntu Mono Nerd Font 24ptでしたが、移行用には基本構成に含まれるUDEV Gothic NFで統一しています。
+既存のiTerm2プロファイルを上書きせず、My-Env (Gruvbox)を選択して使用します。
+
 ## 初回導入
 
 Command Line Tools未導入時はmacOSの導入画面を開き、完了後の再実行を案内します。
@@ -61,7 +67,7 @@ Homebrew未導入時は公式インストーラーを実行します。導入済
 
 実行記録、設定変更前のバックアップ、手編集を保護した復元、再開・復旧コマンドを追加しました。
 パッケージ導入は保持し、設定だけを復元します。強制終了後はディスク上の記録から復旧できます。
-復旧処理を含むテスト29件を一時HOMEで実施。書き込みエラー・SIGKILL・手編集競合・同時実行を検証しています。
+復旧処理を含むテスト31件を一時HOMEで実施。書き込みエラー・SIGKILL・手編集競合・同時実行を検証しています。
 
 ## 検証範囲
 

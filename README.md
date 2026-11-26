@@ -69,6 +69,7 @@ Command Line Toolsがない端末では、Pythonで行う詳細なプレビュ�
 | `config/fish/` | ezaエイリアス・Git略語・ayuテーマ・miseなどの初期化 |
 | `config/zsh/` | mise・direnv・zoxide・Starship・ezaの初期化 |
 | `config/starship.toml` | 実機のGruvbox系プロンプト |
+| `config/iterm2/` | UDEV Gothic NF・Gruvbox配色・fish起動の専用プロファイル |
 | `editors/extensions.txt` | VS Code / Cursor / Windsurfの共通基本拡張 |
 | `editors/extensions-extra.txt` | 実機由来の追加拡張。Veturは基本セットのVue.volarへ置換 |
 | `requirements.txt` | 文書・画像処理などの任意Pythonライブラリ7件 |
@@ -83,8 +84,29 @@ Renovateのrecommended設定を使用し、固定したPython依存を更新対�
 
 ## 設定と復元
 
-新しいターミナルで `fish` を起動し、iTerm2のフォントに **UDEV Gothic NF** を選びます。
-ログインシェル変更とiTerm2設定のインポートは自動実行しません。
+iTerm2の **Profiles → My-Env (Gruvbox)** を開くと、次の表示設定で新しいセッションが起動します。
+
+- フォント: **UDEV Gothic NF 14pt**。ASCII・日本語・Nerd Fontアイコンを同じフォントで表示。
+- 配色: **Gruvbox Dark**。Starshipの配色と統一し、OSのライト／ダーク切り替えに左右されない設定。
+- シェル: **fish**。アカウントのログインシェルは変更せず、専用プロファイル内で起動。
+
+プロファイルは `~/Library/Application Support/iTerm2/DynamicProfiles/my-env.json` へ配置します。
+既存プロファイル・iTerm2の既定設定は変更しません。既に開いているタブではなく、このプロファイルから新しいタブを開いてください。
+毎回使う場合は **Settings → Profiles → My-Env (Gruvbox) → Other Actions → Set as Default** を一度選びます。
+プロファイルが見つからない場合はiTerm2を再起動してください。
+
+セットアップ済みの端末へ今回の見た目だけ追加する場合:
+
+```sh
+git pull --ff-only
+bash scripts/install-config.sh --dry-run
+bash scripts/install-config.sh
+```
+
+フォントが見つからない場合は `brew install --cask font-udev-gothic-nf` を実行し、iTerm2を再起動してください。
+`config/iterm2/profile.json` のフォントサイズや配色を編集して、設定導入を再実行することもできます。
+iTerm2全体のウィンドウ装飾やタブバーの見た目は変更しません。
+[Dynamic Profilesの仕様](https://iterm2.com/documentation-dynamic-profiles.html)を利用しています。
 
 ```sh
 bash scripts/install-config.sh --dry-run

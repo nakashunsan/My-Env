@@ -1,5 +1,7 @@
 """Write-ahead journal for shell configuration; no package uninstall operations."""
 import base64
+import json
+import shlex
 import os
 from pathlib import Path
 import stat
@@ -26,7 +28,9 @@ def replace(path, state):
     if state['kind'] == 'absent':
         path.unlink(missing_ok=True)
         return
-    fd, name = tempfile.mkstemp(prefix='.' + path.name + '.my-env-', dir=path.parent)
+    # iTerm2 watches every file in DynamicProfiles: stage outside that directory.
+    staging = path.parent.parent if path.parent.name == 'DynamicProfiles' else path.parent
+    fd, name = tempfile.mkstemp(prefix='.' + path.name + '.my-env-', dir=staging)
     try:
         with os.fdopen(fd, 'wb') as stream:
             if state['kind'] == 'file':
@@ -43,10 +47,12 @@ def replace(path, state):
             os.unlink(name)
 
 
-def plan(root, config, zdot):
+def plan(root, config, zdot, home=None):
+    home = Path.home() if home is None else home
     pairs = [(root / '.mise.toml', config / 'mise/conf.d/my-env.toml'),
              (root / 'config/starship.toml', config / 'starship.toml'),
-             (root / 'config/zsh/my-env.zsh', config / 'my-env/my-env.zsh')]
+             (root / 'config/zsh/my-env.zsh', config / 'my-env/my-env.zsh'),
+             (root / 'config/iterm2/launch-shell.sh', config / 'my-env/launch-shell.sh')]
     pairs += [(p, config / 'fish/conf.d' / p.name)
               for p in sorted((root / 'config/fish/conf.d').glob('*.fish'))]
     result = []
@@ -55,6 +61,12 @@ def plan(root, config, zdot):
         # Keep unchanged symlinks too; no need to take ownership of them.
         if target.is_file() and target.read_bytes() == source.read_bytes():
             continue
+        result.append((target, desired))
+    profile = json.loads((root / 'config/iterm2/profile.json').read_text())
+    profile['Profiles'][0]['Command'] = shlex.join(['/bin/sh', str(config / 'my-env/launch-shell.sh')])
+    target = home / 'Library/Application Support/iTerm2/DynamicProfiles/my-env.json'
+    desired = file_state((json.dumps(profile, indent=2) + '\n').encode())
+    if snapshot(target) != desired:
         result.append((target, desired))
     target = zdot / '.zshrc'
     line = '[[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/my-env/my-env.zsh" ]] && source "${XDG_CONFIG_HOME:-$HOME/.config}/my-env/my-env.zsh"'
