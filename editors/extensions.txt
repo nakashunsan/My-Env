@@ -1,0 +1,12 @@
+editorconfig.editorconfig
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+eamodio.gitlens
+github.vscode-pull-request-github
+mechatroner.rainbow-csv
+ms-azuretools.vscode-docker
+ms-python.python
+ms-python.vscode-pylance
+ms-vscode.powershell
+davidanson.vscode-markdownlint
+vue.volar

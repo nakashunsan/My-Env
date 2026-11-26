@@ -1,0 +1,503 @@
+{
+  "captured_on": "2026-11-27",
+  "formulae": {
+    "apfel": {
+      "versions": [
+        "1.16.0"
+      ],
+      "installed_on_request": true
+    },
+    "arp-scan": {
+      "versions": [
+        "1.10.0"
+      ],
+      "installed_on_request": true
+    },
+    "autoconf": {
+      "versions": [
+        "2.73"
+      ],
+      "installed_on_request": false
+    },
+    "bat": {
+      "versions": [
+        "0.26.1"
+      ],
+      "installed_on_request": true
+    },
+    "brotli": {
+      "versions": [
+        "1.2.1"
+      ],
+      "installed_on_request": false
+    },
+    "ca-certificates": {
+      "versions": [
+        "2026-10-20"
+      ],
+      "installed_on_request": false
+    },
+    "ccrypt": {
+      "versions": [
+        "1.11"
+      ],
+      "installed_on_request": true
+    },
+    "cscope": {
+      "versions": [
+        "15.9"
+      ],
+      "installed_on_request": false
+    },
+    "ctags": {
+      "versions": [
+        "5.8_2"
+      ],
+      "installed_on_request": true
+    },
+    "curl": {
+      "versions": [
+        "8.23.0"
+      ],
+      "installed_on_request": false
+    },
+    "docker": {
+      "versions": [
+        "29.9.3"
+      ],
+      "installed_on_request": true
+    },
+    "dotnet": {
+      "versions": [
+        "10.0.403"
+      ],
+      "installed_on_request": false
+    },
+    "dump1090-fa": {
+      "versions": [
+        "11.1"
+      ],
+      "installed_on_request": true
+    },
+    "eza": {
+      "versions": [
+        "0.23.5"
+      ],
+      "installed_on_request": true
+    },
+    "fish": {
+      "versions": [
+        "4.9.3"
+      ],
+      "installed_on_request": true
+    },
+    "gettext": {
+      "versions": [
+        "1.0"
+      ],
+      "installed_on_request": false
+    },
+    "gh": {
+      "versions": [
+        "2.103.3"
+      ],
+      "installed_on_request": true
+    },
+    "ghi": {
+      "versions": [
+        "1.2.1"
+      ],
+      "installed_on_request": true
+    },
+    "git": {
+      "versions": [
+        "2.56.0_2"
+      ],
+      "installed_on_request": true
+    },
+    "gmp": {
+      "versions": [
+        "6.3.0"
+      ],
+      "installed_on_request": false
+    },
+    "htop": {
+      "versions": [
+        "3.5.3"
+      ],
+      "installed_on_request": true
+    },
+    "hub": {
+      "versions": [
+        "2.14.2"
+      ],
+      "installed_on_request": true
+    },
+    "icu4c@79": {
+      "versions": [
+        "79.1"
+      ],
+      "installed_on_request": false
+    },
+    "jemalloc": {
+      "versions": [
+        "5.4.0"
+      ],
+      "installed_on_request": false
+    },
+    "jq": {
+      "versions": [
+        "1.8.2"
+      ],
+      "installed_on_request": true
+    },
+    "json-c": {
+      "versions": [
+        "0.19"
+      ],
+      "installed_on_request": false
+    },
+    "libbladerf": {
+      "versions": [
+        "2025.10"
+      ],
+      "installed_on_request": false
+    },
+    "libevent": {
+      "versions": [
+        "2.1.13_1"
+      ],
+      "installed_on_request": false
+    },
+    "libgit2": {
+      "versions": [
+        "1.9.7_2"
+      ],
+      "installed_on_request": false
+    },
+    "liblinear": {
+      "versions": [
+        "2.50"
+      ],
+      "installed_on_request": false
+    },
+    "libnghttp2": {
+      "versions": [
+        "1.71.0"
+      ],
+      "installed_on_request": false
+    },
+    "libnghttp3": {
+      "versions": [
+        "1.19.0"
+      ],
+      "installed_on_request": false
+    },
+    "libngtcp2": {
+      "versions": [
+        "1.26.0"
+      ],
+      "installed_on_request": false
+    },
+    "libpsl": {
+      "versions": [
+        "0.23.3"
+      ],
+      "installed_on_request": false
+    },
+    "librtlsdr": {
+      "versions": [
+        "2.0.3"
+      ],
+      "installed_on_request": false
+    },
+    "libssh2": {
+      "versions": [
+        "1.11.1_7"
+      ],
+      "installed_on_request": false
+    },
+    "libunistring": {
+      "versions": [
+        "1.5"
+      ],
+      "installed_on_request": false
+    },
+    "libusb": {
+      "versions": [
+        "1.0.30"
+      ],
+      "installed_on_request": false
+    },
+    "libyaml": {
+      "versions": [
+        "0.2.5"
+      ],
+      "installed_on_request": false
+    },
+    "llhttp": {
+      "versions": [
+        "9.4.3"
+      ],
+      "installed_on_request": false
+    },
+    "lolcat": {
+      "versions": [
+        "100.0.1"
+      ],
+      "installed_on_request": true
+    },
+    "lua": {
+      "versions": [
+        "5.5.1"
+      ],
+      "installed_on_request": false
+    },
+    "lz4": {
+      "versions": [
+        "1.10.0"
+      ],
+      "installed_on_request": false
+    },
+    "m4": {
+      "versions": [
+        "1.4.21"
+      ],
+      "installed_on_request": false
+    },
+    "macvim": {
+      "versions": [
+        "9.2.1252"
+      ],
+      "installed_on_request": true
+    },
+    "mise": {
+      "versions": [
+        "2026.11.14"
+      ],
+      "installed_on_request": true
+    },
+    "mpdecimal": {
+      "versions": [
+        "4.0.1"
+      ],
+      "installed_on_request": false
+    },
+    "ncurses": {
+      "versions": [
+        "6.6"
+      ],
+      "installed_on_request": false
+    },
+    "nmap": {
+      "versions": [
+        "7.993"
+      ],
+      "installed_on_request": true
+    },
+    "node-build": {
+      "versions": [
+        "5.4.62"
+      ],
+      "installed_on_request": false
+    },
+    "nodenv": {
+      "versions": [
+        "1.6.2"
+      ],
+      "installed_on_request": true
+    },
+    "nyancat": {
+      "versions": [
+        "1.5.2"
+      ],
+      "installed_on_request": true
+    },
+    "oniguruma": {
+      "versions": [
+        "6.9.10"
+      ],
+      "installed_on_request": false
+    },
+    "openssl@3": {
+      "versions": [
+        "3.5.9"
+      ],
+      "installed_on_request": false
+    },
+    "openssl@4": {
+      "versions": [
+        "4.1.0"
+      ],
+      "installed_on_request": false
+    },
+    "pandoc": {
+      "versions": [
+        "3.13"
+      ],
+      "installed_on_request": true
+    },
+    "pcre2": {
+      "versions": [
+        "10.49"
+      ],
+      "installed_on_request": false
+    },
+    "pkgconf": {
+      "versions": [
+        "3.0.10"
+      ],
+      "installed_on_request": false
+    },
+    "powershell": {
+      "versions": [
+        "7.6.9_1"
+      ],
+      "installed_on_request": true
+    },
+    "procs": {
+      "versions": [
+        "0.14.12"
+      ],
+      "installed_on_request": true
+    },
+    "pwgen": {
+      "versions": [
+        "2.08"
+      ],
+      "installed_on_request": true
+    },
+    "pyenv": {
+      "versions": [
+        "2.8.14"
+      ],
+      "installed_on_request": true
+    },
+    "python@3.14": {
+      "versions": [
+        "3.14.10"
+      ],
+      "installed_on_request": false
+    },
+    "python@3.15": {
+      "versions": [
+        "3.15.2"
+      ],
+      "installed_on_request": false
+    },
+    "readline": {
+      "versions": [
+        "8.3.6"
+      ],
+      "installed_on_request": false
+    },
+    "reattach-to-user-namespace": {
+      "versions": [
+        "2.9"
+      ],
+      "installed_on_request": true
+    },
+    "ruby": {
+      "versions": [
+        "4.0.9"
+      ],
+      "installed_on_request": false
+    },
+    "sl": {
+      "versions": [
+        "5.02"
+      ],
+      "installed_on_request": true
+    },
+    "slackcat": {
+      "versions": [
+        "1.7.3"
+      ],
+      "installed_on_request": true
+    },
+    "speedtest-cli": {
+      "versions": [
+        "2.1.3_2"
+      ],
+      "installed_on_request": true
+    },
+    "sqlite": {
+      "versions": [
+        "3.54.1"
+      ],
+      "installed_on_request": false
+    },
+    "starship": {
+      "versions": [
+        "1.27.0"
+      ],
+      "installed_on_request": true
+    },
+    "the_silver_searcher": {
+      "versions": [
+        "2.2.0"
+      ],
+      "installed_on_request": true
+    },
+    "tmux": {
+      "versions": [
+        "3.8"
+      ],
+      "installed_on_request": true
+    },
+    "utf8proc": {
+      "versions": [
+        "2.12.0"
+      ],
+      "installed_on_request": false
+    },
+    "xz": {
+      "versions": [
+        "5.8.4"
+      ],
+      "installed_on_request": false
+    },
+    "yarn": {
+      "versions": [
+        "1.22.22"
+      ],
+      "installed_on_request": true
+    },
+    "zsh": {
+      "versions": [
+        "5.9.2"
+      ],
+      "installed_on_request": true
+    },
+    "zstd": {
+      "versions": [
+        "1.5.7_1"
+      ],
+      "installed_on_request": false
+    }
+  },
+  "casks": [
+    "android-platform-tools",
+    "basictex",
+    "codex",
+    "docker-desktop",
+    "font-hack-nerd-font",
+    "font-ubuntu-mono-nerd-font",
+    "font-udev-gothic-nf",
+    "google-japanese-ime",
+    "iterm2",
+    "ngrok",
+    "powershell",
+    "visual-studio-code"
+  ],
+  "node_global": "24.0.0",
+  "node_installed": [
+    "24.0.0",
+    "24.18.0",
+    "24.22.1"
+  ],
+  "python_global": "3.12.13",
+  "fish_plugins": [
+    "jorgebucaran/fisher"
+  ]
+}

@@ -1,0 +1,22 @@
+# Observed Mac extensions; Vetur replaced by Vue.volar in the base set.
+amazonwebservices.aws-toolkit-vscode
+eriklynd.json-tools
+eserozvataf.one-dark-pro-monokai-darker
+formulahendry.auto-close-tag
+formulahendry.auto-rename-tag
+jsjlewis96.one-dark-pro-italic-vivid
+marp-team.marp-vscode
+ms-azuretools.vscode-azureterraform
+ms-dotnettools.vscode-dotnet-runtime
+ms-mssql.data-workspace-vscode
+ms-mssql.mssql
+ms-mssql.sql-bindings-vscode
+ms-mssql.sql-database-projects-vscode
+ms-python.debugpy
+ms-python.vscode-python-envs
+ms-vsliveshare.vsliveshare
+oderwat.indent-rainbow
+pkief.material-icon-theme
+shardulm94.trailing-spaces
+zhuangtongfa.material-theme
+zignd.html-css-class-completion

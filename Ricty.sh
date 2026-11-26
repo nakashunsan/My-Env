@@ -1,6 +1,5 @@
-# Ricty fonts install
-echo "Ricty fonts install..."
-brew tap sanemat/font
-brew install ricty
-cp -f /usr/local/opt/ricty/share/fonts/Ricty*.ttf ~/Library/Fonts/
-fc-cache -vf
+#!/bin/sh
+set -eu
+# Compatibility entry point: use the Nerd Font installed on the source Mac.
+echo 'Ricty has been replaced with UDEV Gothic NF.'
+brew install --cask font-udev-gothic-nf
