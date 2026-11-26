@@ -5,10 +5,17 @@ Homebrew Bundleでツール、miseでNode / Python、設定ファイルでシェ
 
 ## 新規端末のセットアップ
 
-1. `xcode-select --install` を実行し、Command Line Toolsの導入完了を待つ。
-2. [Homebrew公式手順](https://brew.sh/)でHomebrewを導入する。
-3. `python3 --version` でPython 3.9以上を確認する（復旧処理の起動に使用）。
-4. cloneしたリポジトリで内容を確認して実行する。
+1. リポジトリを取得する。Gitがまだ使えない端末ではGitHubの「Code → Download ZIP」で取得して展開する。
+2. 展開先で `bash bootstrap.sh` を実行する。
+3. Command Line Toolsが未導入なら、`xcode-select --install` でmacOSの導入画面が開く。
+   画面で導入を完了してから、同じコマンドを再実行する（この段階では終了コード2で停止）。
+4. Homebrewが未導入なら [公式インストーラー](https://docs.brew.sh/Installation) を取得して実行する。
+   表示に従って確認・必要な管理者認証を行う。その後は自動でパッケージ導入へ進む。
+
+既存のCommand Line Tools / Homebrewは再導入しません。復旧処理にはPython 3.9以上が必要です。
+Command Line Tools導入後もPython要件を満たさない場合は案内して停止します。
+`--dry-run`では導入画面を開かず、インストーラーもダウンロードしません。
+Command Line Toolsがない端末では、Pythonで行う詳細なプレビューは導入後に再実行してください。
 
 ```sh
 # インストール・設定変更なしで予定を確認
@@ -97,7 +104,8 @@ python3 -m unittest discover -s tests -v
 Node / Pythonの動作確認はランタイム導入直後、任意Python依存は導入後に `pip check` を実行します。
 設定反映は全ての導入処理の後です。通常エラー、Ctrl-C、TERM/HUPを検出すると、今回変更した設定を自動復元します。
 
-実行ごとにIDと記録先を表示します。失敗したら、表示されたIDで次を実行してください。
+Command Line Toolsの導入依頼はPythonが使える前なので実行記録の対象外です。
+Homebrew導入以降は実行ごとにIDと記録先を表示します。失敗したら、表示されたIDで次を実行してください。
 
 ```sh
 # 元のオプションを引き継いで再開する（他のオプションとは併用不可）
@@ -109,7 +117,7 @@ Node / Pythonの動作確認はランタイム導入直後、任意Python依存�
 
 - 記録は `~/.local/state/my-env/runs/<RUN_ID>/journal.json` に保存します。
   HOME / XDG / ZDOTDIRを変えずに同じユーザーで復旧してください。
-- パッケージ、ランタイム、拡張、venv、miseのtrust情報は保持します。自動アンインストールや旧版への戻しは行いません。
+- Homebrew本体、パッケージ、ランタイム、拡張、venv、miseのtrust情報は保持します。自動アンインストールや旧版への戻しは行いません。
   記録の `steps` には完了・失敗した工程とコマンドが残ります。失敗工程の内部でも一部導入済みの場合があります。
 - 再開は完了フラグだけを信用せず、各パッケージ管理ツールの導入コマンドを再実行して状態を確認します。
   完了済みのHomebrew更新工程は繰り返さず、完了済みBundleの再確認は `--no-upgrade` にします。

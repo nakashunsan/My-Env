@@ -69,6 +69,7 @@ def commands(options, ctx):
         result.append((name, list(args)))
     if options['config_only']:
         return result
+    add('homebrew-bootstrap', 'bash', ROOT / 'scripts/install-homebrew.sh')
     if options['upgrade']:
         add('brew-update', 'brew', 'update')
     flags = '--upgrade' if options['upgrade'] else '--no-upgrade'
@@ -105,13 +106,15 @@ def prerequisites(config_only):
     if sys.platform != 'darwin':
         raise RuntimeError('macOS only')
     execute(['xcode-select', '-p'])
+    refresh_homebrew_path()
+
+
+def refresh_homebrew_path():
     if not shutil.which('brew'):
         for prefix in ('/opt/homebrew', '/usr/local'):
-            if Path(prefix, 'bin/brew').is_file():
+            if os.access(Path(prefix, 'bin/brew'), os.X_OK):
                 os.environ['PATH'] = prefix + '/bin:' + prefix + '/sbin:' + os.environ['PATH']
                 break
-    if not shutil.which('brew'):
-        raise RuntimeError('Install Homebrew using https://brew.sh/, then rerun.')
 
 
 def main():
@@ -220,6 +223,10 @@ def main():
                 journal['steps'].append(current)
                 save()
                 execute(command)
+                if name == 'homebrew-bootstrap':
+                    refresh_homebrew_path()
+                    if not shutil.which('brew'):
+                        raise RuntimeError('Homebrew installer finished but brew was not found. Review the installer output.')
                 current['status'] = 'complete'
                 save()
             current = None

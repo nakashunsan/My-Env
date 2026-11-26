@@ -20,14 +20,32 @@ class BootstrapTest(unittest.TestCase):
                     if not k.startswith(('MISE_', 'PYENV_', 'NODENV_', 'XDG_', 'ZDOTDIR'))}
         self.env.update(HOME=str(self.home), PATH=f'{self.bin}:/usr/bin:/bin:/usr/sbin:/sbin',
                         XDG_CONFIG_HOME=str(self.home / '.config'), LOG=str(self.log))
-        for name in ('brew', 'mise', 'xcode-select', 'code', 'cursor', 'windsurf'):
+        for name in ('brew', 'mise', 'code', 'cursor', 'windsurf'):
             p = self.bin / name
             p.write_text('#!/bin/sh\nprintf "%s\\n" "' + name + ' $*" >> "$LOG"\n')
             p.chmod(0o755)
+        xcode = self.bin / 'xcode-select'
+        xcode.write_text('#!/bin/sh\n[ "$1" = "-p" ] && exit 0\nprintf "%s\n" "xcode-select $*" >> "$LOG"\n')
+        xcode.chmod(0o755)
 
     def run_setup(self, *args, check=True):
         return subprocess.run(['bash', str(ROOT / 'bootstrap.sh'), *args], env=self.env,
                               cwd='/', text=True, capture_output=True, check=check)
+
+    def test_missing_clt_opens_installer_and_stops_before_packages(self):
+        (self.bin / 'xcode-select').write_text('#!/bin/sh\n[ "$1" = "-p" ] && exit 1\nprintf "%s\n" "xcode-select $*" >> "$LOG"\n')
+        result = self.run_setup(check=False)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(self.log.read_text(), 'xcode-select --install\n')
+        self.assertFalse((self.home / '.local/state/my-env/runs').exists())
+        self.assertIn('rerun', result.stdout)
+
+    def test_missing_clt_dry_run_never_opens_installer(self):
+        (self.bin / 'xcode-select').write_text('#!/bin/sh\n[ "$1" = "-p" ] && exit 1\nprintf "%s\n" "xcode-select $*" >> "$LOG"\n')
+        result = self.run_setup('--dry-run')
+        self.assertIn('xcode-select --install', result.stdout)
+        self.assertFalse(self.log.exists())
+        self.assertFalse((self.home / '.local').exists())
 
     def test_full_uses_mise_and_only_selected_editor(self):
         self.run_setup('--full', '--editor=cursor', '--extra-extensions')
@@ -182,7 +200,7 @@ setup_runner.main()
             result = self.run_setup(check=False)
         self.assertEqual(result.returncode, 1)
         self.assertIn('Another My-Env', result.stderr)
-        self.assertNotIn('brew bundle', self.log.read_text())
+        self.assertFalse(self.log.exists())
 
 
 if __name__ == '__main__':

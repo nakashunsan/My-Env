@@ -52,11 +52,16 @@ Clipy、DB Browser for SQLite、Discord、GarageBand、Keynote、Kiro、Linear�
 NordVPN、Numbers、OBS、Raycast、ScreenBrush、Sequel Ace、VRoid Studio、Windows App、modul8、rekordbox。
 これらはインストール元・会社の配布方法・ライセンスが異なるため、自動導入せず移行確認用の一覧にしています。
 
+## 初回導入
+
+Command Line Tools未導入時はmacOSの導入画面を開き、完了後の再実行を案内します。
+Homebrew未導入時は公式インストーラーを実行します。導入済みならスキップします。
+
 ## 中断からの復旧
 
 実行記録、設定変更前のバックアップ、手編集を保護した復元、再開・復旧コマンドを追加しました。
 パッケージ導入は保持し、設定だけを復元します。強制終了後はディスク上の記録から復旧できます。
-復旧処理を含むテスト23件を一時HOMEで実施。書き込みエラー・SIGKILL・手編集競合・同時実行を検証しています。
+復旧処理を含むテスト29件を一時HOMEで実施。書き込みエラー・SIGKILL・手編集競合・同時実行を検証しています。
 
 ## 検証範囲
 
