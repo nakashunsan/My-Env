@@ -47,13 +47,17 @@ class InstallConfigTest(unittest.TestCase):
         zshrc = (self.zdot / '.zshrc').read_text()
         self.assertTrue(zshrc.startswith('# existing zsh\n'))
         self.assertEqual(zshrc.count('&& source'), 1)
-        backups = list((self.state / 'my-env/backups').iterdir())
-        self.assertEqual(len(backups), 1)
-        self.assertEqual((backups[0] / 'starship.toml').read_text(), '# existing theme\n')
-        self.assertEqual((backups[0] / 'zshrc').read_text(), '# existing zsh\n')
-        before = self.snapshot()
+        import json, base64
+        records = list((self.state / 'my-env/runs').glob('*/journal.json'))
+        self.assertEqual(len(records), 1)
+        record = json.loads(records[0].read_text())
+        previous = {Path(e['path']).name: e['before'] for e in record['files']}
+        self.assertEqual(base64.b64decode(previous['starship.toml']['data']), b'# existing theme\n')
+        self.assertEqual(base64.b64decode(previous['.zshrc']['data']), b'# existing zsh\n')
+        before = {p: v for p, v in self.snapshot().items() if not p.startswith('custom-state/')}
         self.run_install()
-        self.assertEqual(before, self.snapshot())
+        after = {p: v for p, v in self.snapshot().items() if not p.startswith('custom-state/')}
+        self.assertEqual(before, after)
 
     def test_managed_symlink_target_is_not_overwritten(self):
         target = self.home / 'outside-theme.toml'

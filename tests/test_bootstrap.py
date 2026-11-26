@@ -81,5 +81,109 @@ class BootstrapTest(unittest.TestCase):
             self.assertFalse(self.log.exists())
 
 
+    def test_resume_after_editor_failure_and_config_last(self):
+        import json
+        (self.bin / 'cursor').write_text('#!/bin/sh\nexit 7\n')
+        result = self.run_setup('--editor=cursor', check=False)
+        self.assertEqual(result.returncode, 7)
+        self.assertFalse((self.home / '.zshrc').exists())
+        self.assertFalse((self.home / '.config/starship.toml').exists())
+        record = next((self.home / '.local/state/my-env/runs').glob('*/journal.json'))
+        self.assertEqual(json.loads(record.read_text())['status'], 'failed')
+        (self.bin / 'cursor').write_text('#!/bin/sh\nprintf "%s\n" "cursor $*" >> "$LOG"\n')
+        self.run_setup('--resume', record.parent.name)
+        self.assertEqual(json.loads(record.read_text())['status'], 'complete')
+        self.assertTrue((self.home / '.zshrc').exists())
+
+    def test_unfinished_run_blocks_new_run(self):
+        (self.bin / 'cursor').write_text('#!/bin/sh\nexit 7\n')
+        self.run_setup('--editor=cursor', check=False)
+        result = self.run_setup(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Unfinished run', result.stderr)
+
+    def test_recovery_keeps_packages_and_is_repeatable(self):
+        import json
+        self.run_setup()
+        record = next((self.home / '.local/state/my-env/runs').glob('*/journal.json'))
+        before = self.log.read_text()
+        self.run_setup('--recover', record.parent.name)
+        self.assertEqual(self.log.read_text(), before)
+        self.assertFalse((self.home / '.zshrc').exists())
+        self.assertFalse((self.home / '.config/starship.toml').exists())
+        self.assertEqual(json.loads(record.read_text())['status'], 'recovered')
+        self.run_setup('--recover', record.parent.name)
+
+
+
+    def test_config_failure_triggers_automatic_rollback(self):
+        import json, sys
+        config = self.home / '.config'
+        config.mkdir()
+        theme = config / 'starship.toml'
+        theme.write_text('# original theme\n')
+        code = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import setup_runner, config_transaction
+original = config_transaction.replace
+count = 0
+def failing(path, state):
+    global count
+    original(path, state)
+    count += 1
+    if count == 2:
+        raise OSError('injected disk write error')
+config_transaction.replace = failing
+sys.argv = ['setup_runner.py', '--config-only']
+sys.exit(setup_runner.main())
+"""
+        result = subprocess.run([sys.executable, '-B', '-c', code, str(ROOT / 'scripts')],
+                                env=self.env, cwd='/', capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(theme.read_text(), '# original theme\n')
+        self.assertFalse((config / 'mise/conf.d/my-env.toml').exists())
+        record = next((self.home / '.local/state/my-env/runs').glob('*/journal.json'))
+        state = json.loads(record.read_text())
+        self.assertEqual(state['status'], 'failed')
+        self.assertEqual(state['config_status'], 'restored')
+        self.assertIn('--resume', result.stderr)
+
+    def test_sigkill_then_recovery_in_new_process(self):
+        import json, sys
+        code = """
+import os, signal, sys
+sys.path.insert(0, sys.argv[1])
+import setup_runner, config_transaction
+original = config_transaction.replace
+def crash(path, state):
+    original(path, state)
+    os.kill(os.getpid(), signal.SIGKILL)
+config_transaction.replace = crash
+sys.argv = ['setup_runner.py', '--config-only']
+setup_runner.main()
+"""
+        result = subprocess.run([sys.executable, '-B', '-c', code, str(ROOT / 'scripts')],
+                                env=self.env, cwd='/', capture_output=True, text=True)
+        self.assertEqual(result.returncode, -9)
+        record = next((self.home / '.local/state/my-env/runs').glob('*/journal.json'))
+        self.assertEqual(json.loads(record.read_text())['status'], 'running')
+        self.assertTrue((self.home / '.config/mise/conf.d/my-env.toml').exists())
+        self.run_setup('--recover', record.parent.name)
+        self.assertFalse((self.home / '.config/mise/conf.d/my-env.toml').exists())
+        self.assertEqual(json.loads(record.read_text())['status'], 'recovered')
+
+    def test_concurrent_run_refused(self):
+        import fcntl
+        parent = self.home / '.local/state/my-env'
+        parent.mkdir(parents=True)
+        with (parent / 'setup.lock').open('w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            result = self.run_setup(check=False)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Another My-Env', result.stderr)
+        self.assertNotIn('brew bundle', self.log.read_text())
+
+
 if __name__ == '__main__':
     unittest.main()
